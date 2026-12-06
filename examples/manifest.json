@@ -1,0 +1,35 @@
+{
+  "environment": "development",
+  "agents": [
+    {
+      "name": "IT Service Desk",
+      "webSearch": false,
+      "modelKnowledge": false
+    },
+    {
+      "name": "Document Processing",
+      "webSearch": false,
+      "modelKnowledge": false
+    },
+    {
+      "name": "Email Triage",
+      "webSearch": false,
+      "modelKnowledge": false
+    },
+    {
+      "name": "Governance",
+      "webSearch": false,
+      "modelKnowledge": false
+    },
+    {
+      "name": "Enterprise Knowledge",
+      "webSearch": false,
+      "modelKnowledge": false
+    },
+    {
+      "name": "Orchestrator",
+      "webSearch": false,
+      "modelKnowledge": false
+    }
+  ]
+}
