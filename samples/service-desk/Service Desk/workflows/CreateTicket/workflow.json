@@ -1,0 +1,162 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "cts_dataverse"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "TicketNumber",
+                  "description": "Reuse the same number on retry.",
+                  "type": "string"
+                },
+                "text_summary": {
+                  "title": "Summary",
+                  "description": "What is wrong, at most 2000 characters.",
+                  "type": "string"
+                },
+                "text_confirm": {
+                  "title": "Confirmation",
+                  "description": "CONFIRM, only after the user approved this summary.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text",
+                "text_summary",
+                "text_confirm"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Initialize_result": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "result",
+                "type": "string",
+                "value": "REJECTED: approval or a required value is missing."
+              }
+            ]
+          },
+          "runAfter": {}
+        },
+        "Validate_request": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@trim(coalesce(triggerBody()?['text_confirm'], ''))",
+                  "CONFIRM"
+                ]
+              },
+              {
+                "greater": [
+                  "@length(trim(coalesce(triggerBody()?['text_summary'], '')))",
+                  0
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Set_uncertain": {
+              "type": "SetVariable",
+              "inputs": {
+                "name": "result",
+                "value": "UNKNOWN: look the ticket up before trying again."
+              },
+              "runAfter": {}
+            },
+            "Create_row": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "cts_tickets",
+                  "item/cts_number": "@trim(triggerBody()?['text'])",
+                  "item/cts_summary": "@trim(triggerBody()?['text_summary'])"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              },
+              "runAfter": {
+                "Set_uncertain": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Set_success": {
+              "type": "SetVariable",
+              "inputs": {
+                "name": "result",
+                "value": "@concat('SUCCESS: created ', triggerBody()?['text'])"
+              },
+              "runAfter": {
+                "Create_row": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "runAfter": {
+            "Initialize_result": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Respond_to_the_agent": {
+          "type": "Response",
+          "kind": "Skills",
+          "inputs": {
+            "statusCode": 200,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "body": {
+              "result": "@variables('result')"
+            }
+          },
+          "runAfter": {
+            "Validate_request": [
+              "Succeeded",
+              "Failed",
+              "TimedOut"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

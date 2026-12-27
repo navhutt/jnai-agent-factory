@@ -1,0 +1,13 @@
+mcs.metadata:
+  componentName: Create Ticket
+kind: TaskDialog
+modelDisplayName: Create Ticket
+modelDescription: Create a ticket after the user approved the summary. Accepted urgency: Low, Medium, High.
+outputs:
+  - propertyName: result
+action:
+  kind: InvokeFlowTaskAction
+  flowId: 4136b6a3-66ee-5241-8f52-d30faecc9474
+  connectionProperties:
+    mode: Invoker
+outputMode: All

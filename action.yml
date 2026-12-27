@@ -1,0 +1,26 @@
+name: agentgate
+description: Release checks for Copilot Studio agents and the Power Automate flows they call
+inputs:
+  path:
+    description: Folder that holds the cloned agents
+    required: true
+  strict:
+    description: Fail on warnings too
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        SOURCE: ${{ inputs.path }}
+        STRICT: ${{ inputs.strict }}
+      run: |
+        python3 -m venv "$RUNNER_TEMP/agentgate"
+        "$RUNNER_TEMP/agentgate/bin/pip" install --quiet "$ACTION_PATH"
+        options=()
+        if [ "$STRICT" = "true" ]; then options+=(--strict); fi
+        status=0
+        "$RUNNER_TEMP/agentgate/bin/agentgate" "$SOURCE" --format markdown "${options[@]}" > "$RUNNER_TEMP/agentgate.md" || status=$?
+        tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/agentgate.md"
+        exit "$status"

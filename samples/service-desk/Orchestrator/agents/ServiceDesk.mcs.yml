@@ -1,0 +1,10 @@
+mcs.metadata:
+  componentName: Contoso Service Desk
+kind: TaskDialog
+modelDisplayName: Contoso Service Desk
+modelDescription: Looks up, lists and creates IT support tickets with TCK numbers. Use for broken devices, access problems and ticket status. Does not answer policy questions.
+action:
+  kind: InvokeConnectedAgentTaskAction
+  botSchemaName: cts_servicedesk
+  historyType:
+    kind: ConversationHistory

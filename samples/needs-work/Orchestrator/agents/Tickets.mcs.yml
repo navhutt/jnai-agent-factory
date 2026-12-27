@@ -1,0 +1,10 @@
+mcs.metadata:
+  componentName: Fabrikam Tickets
+kind: TaskDialog
+modelDisplayName: Fabrikam Tickets
+modelDescription: Fabrikam Tickets
+action:
+  kind: InvokeConnectedAgentTaskAction
+  botSchemaName: fab_tickets
+  historyType:
+    kind: ConversationHistory
