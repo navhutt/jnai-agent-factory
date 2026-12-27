@@ -1,0 +1,13 @@
+mcs.metadata:
+  componentName: Get Ticket
+kind: TaskDialog
+modelDisplayName: Get Ticket
+modelDescription: Return one ticket by its exact TCK number.
+outputs:
+  - propertyName: result
+action:
+  kind: InvokeFlowTaskAction
+  flowId: c5ebf899-c016-5b23-b59b-18d9aa3aed0a
+  connectionProperties:
+    mode: Invoker
+outputMode: All

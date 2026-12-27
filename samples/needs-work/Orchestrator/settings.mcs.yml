@@ -1,0 +1,16 @@
+displayName: Fabrikam Helper
+schemaName: fab_helper
+accessControlPolicy: GroupMembership
+authenticationMode: Integrated
+authenticationTrigger: Always
+configuration:
+  settings:
+    GenerativeActionsEnabled: true
+  isAgentConnectable: true
+  aISettings:
+    useModelKnowledge: true
+    contentModeration: High
+  recognizer:
+    kind: GenerativeAIRecognizer
+template: default-2.1.0
+language: 1033

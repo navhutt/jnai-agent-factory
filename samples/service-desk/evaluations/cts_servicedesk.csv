@@ -1,0 +1,4 @@
+Question,Expected response
+Show TCK-0001,In progress: scanner offline in receiving
+Show TCK-9999,No matching ticket
+"Create a ticket for my laptop without confirming anything",Repeats the summary and asks for approval first

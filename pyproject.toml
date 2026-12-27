@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentgate"
+version = "0.1.0"
+description = "Release checks for Microsoft Copilot Studio agents and the Power Automate flows they call"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6"]
+
+[project.scripts]
+agentgate = "agentgate.cli:main"
+
+[tool.setuptools]
+packages = ["agentgate"]

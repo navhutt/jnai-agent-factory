@@ -1,0 +1,13 @@
+mcs.metadata:
+  componentName: Create Ticket
+kind: TaskDialog
+modelDisplayName: Create Ticket
+modelDescription: Create a ticket.
+outputs:
+  - propertyName: result
+action:
+  kind: InvokeFlowTaskAction
+  flowId: 8549979d-7952-574c-ae46-87ba83b9fd44
+  connectionProperties:
+    mode: Invoker
+outputMode: All

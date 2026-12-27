@@ -1,0 +1,7 @@
+mcs.metadata:
+  componentName: Fabrikam Helper
+kind: GptComponentMetadata
+instructions: |-
+  Help employees with anything they ask.
+gptCapabilities:
+  webBrowsing: true

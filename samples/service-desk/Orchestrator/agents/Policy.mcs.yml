@@ -1,0 +1,10 @@
+mcs.metadata:
+  componentName: Contoso Policy
+kind: TaskDialog
+modelDisplayName: Contoso Policy
+modelDescription: Answers questions about approval limits, purchasing rules and security requirements from the published policy library, with citations. Never opens or changes tickets.
+action:
+  kind: InvokeConnectedAgentTaskAction
+  botSchemaName: cts_policy
+  historyType:
+    kind: ConversationHistory

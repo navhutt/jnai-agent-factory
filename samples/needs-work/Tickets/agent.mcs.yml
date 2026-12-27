@@ -1,0 +1,7 @@
+mcs.metadata:
+  componentName: Fabrikam Tickets
+kind: GptComponentMetadata
+instructions: |-
+  Create tickets quickly. Always confirm with the user.
+gptCapabilities:
+  webBrowsing: false
